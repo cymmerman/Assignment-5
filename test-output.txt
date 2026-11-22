@@ -1,0 +1,67 @@
+=== 1. GET all ===
+HTTP/1.1 200 OK
+[{"id":1,"code":"CMPS150","title":"Intro to Programming","credits":3,"instructor":"Professor Adams","department":"Computer Science"},{"id":2,"code":"CMPS260","title":"Data Structures","credits":4,"instructor":"Professor Lee","department":"Computer Science"},{"id":3,"code":"CMPS360","title":"Web Programming","credits":3,"instructor":"Professor Smith","department":"Computer Science"},{"id":4,"code":"MATH210","title":"Discrete Mathematics","credits":3,"instructor":"Professor Nguyen","department":"Mathematics"},{"id":5,"code":"NETW220","title":"Network Fundamentals","credits":3,"instructor":"Professor Brown","department":"Networking"},{"id":6,"code":"CYBR310","title":"Security Essentials","credits":3,"instructor":"Professor Carter","department":"Cybersecurity"}]
+=== 2. POST create ===
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Location: /api/courses/7
+Transfer-Encoding: chunked
+
+{"id":7,"code":"CMPS370","title":"Software Engineering","credits":3,"instructor":"Professor Reed","department":"Computer Science"}
+
+=== 3. PUT update id 7 ===
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"id":7,"code":"CMPS370","title":"Software Engineering II","credits":4,"instructor":"Professor Reed","department":"Computer Science"}
+
+=== 4. GET by id 7 ===
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"id":7,"code":"CMPS370","title":"Software Engineering II","credits":4,"instructor":"Professor Reed","department":"Computer Science"}
+
+=== 5. Filter department=computer science ===
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"id":1,"code":"CMPS150","title":"Intro to Programming","credits":3,"instructor":"Professor Adams","department":"Computer Science"},{"id":2,"code":"CMPS260","title":"Data Structures","credits":4,"instructor":"Professor Lee","department":"Computer Science"},{"id":3,"code":"CMPS360","title":"Web Programming","credits":3,"instructor":"Professor Smith","department":"Computer Science"},{"id":7,"code":"CMPS370","title":"Software Engineering II","credits":4,"instructor":"Professor Reed","department":"Computer Science"}]
+
+=== 6. Invalid POST ===
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"errors":["Code is required.","Department is required.","Credits must be between 1 and 6."]}
+
+=== 7. DELETE id 7 ===
+HTTP/1.1 204 No Content
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+
+
+=== 8. GET id 7 after delete ===
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Sun, 22 Nov 2026 21:49:28 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Course 7 was not found."}
+=== 9. PUT missing id 999 ===
+HTTP/1.1 404 Not Found
+=== 10. Filter no match ===
+[]
